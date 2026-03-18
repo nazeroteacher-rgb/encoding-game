@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>PROJECT GENESIS: VISIBLE DECODE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Noto+Sans+KR:wght@300;700&display=swap');
+        
+        body { 
+            background-color: #020202; color: #00ff41; 
+            font-family: 'Share Tech Mono', 'Noto Sans KR', sans-serif;
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; margin: 0; overflow: hidden;
+        }
+
+        #terminal {
+            width: 95%; max-width: 800px; height: 620px;
+            background: rgba(0, 15, 0, 0.98);
+            border: 1px solid #00ff41; border-radius: 5px;
+            padding: 30px; box-shadow: 0 0 25px rgba(0, 255, 65, 0.2);
+            display: flex; flex-direction: column; position: relative;
+        }
+
+        /* 화면 지지직거리는 스캔 라인 */
+        #terminal::before {
+            content: " "; position: absolute; top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px; pointer-events: none; z-index: 10;
+        }
+
+        h1 { font-size: 1.4rem; text-align: center; border-bottom: 1px solid #00ff41; padding-bottom: 15px; margin-bottom: 20px; color: #00ff41; text-shadow: 0 0 5px #00ff41; }
+        
+        .log-container { flex-grow: 1; overflow-y: auto; margin-bottom: 20px; font-size: 1rem; line-height: 1.6; }
+        .system-msg { color: #ff3366; font-weight: bold; }
+        .data-box { background: #001a00; padding: 20px; border: 1px solid #00ff41; margin: 15px 0; text-align: center; font-size: 2rem; letter-spacing: 4px; color: #fff; text-shadow: 0 0 10px #00ff41; }
+
+        .input-area { 
+            display: flex; align-items: center; gap: 15px; 
+            border: 1px solid #00ff41; padding: 15px; 
+            background: rgba(0, 255, 65, 0.05);
+        }
+        .prefix { color: #00ff41; font-weight: bold; white-space: nowrap; }
+        
+        /* 글자가 보이도록 일반 text 타입으로 유지하되 스타일 부여 */
+        input {
+            background: transparent; border: none; color: #ffff00; /* 입력값은 노란색으로 강조 */
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.3rem; flex-grow: 1; outline: none; 
+            caret-color: #00ff41; font-weight: bold;
+        }
+
+        .screen { display: none; }
+        .active { display: block; animation: scanIn 0.3s ease-out; }
+
+        .btn-start { background: #00ff41; color: #000; border: none; padding: 18px; width: 100%; cursor: pointer; font-weight: bold; font-size: 1.3rem; transition: 0.3s; }
+        .btn-start:hover { background: #fff; box-shadow: 0 0 20px #fff; }
+
+        @keyframes scanIn { from { opacity: 0; filter: brightness(3); } to { opacity: 1; filter: brightness(1); } }
+    </style>
+</head>
+<body>
+
+<div id="terminal">
+    <h1>[ COMMAND CENTER: DATA_OPTIMIZER ]</h1>
+
+    <div id="stage-0" class="screen active">
+        <div class="log-container">
+            <p>> 접속 승인됨... 엔지니어 확인.</p>
+            <p>> 현재 데이터 센터 용량: <span class="system-msg">99.8%</span></p>
+            <p>> 런-렝스(RLE) 및 럼펠-지브(LZ77) 프로토콜을 가동하십시오.</p>
+            <p>> <span style="color:#ffff00">주의:</span> 입력하는 암호는 실시간으로 터미널에 기록됩니다.</p>
+        </div>
+        <button class="btn-start" onclick="next(1)">복구 프로세스 시작</button>
+    </div>
+
+    <div id="stage-1" class="screen">
+        <div class="log-container">
+            <p>> PHASE 1: 연속 데이터 스트림 압축</p>
+            <p>> 규칙: [문자][반복횟수] (예: A3B2)</p>
+            <div class="data-box">WWWWWWAAAAAA</div>
+        </div>
+        <div class="input-area">
+            <span class="prefix">COMMAND_IN >></span>
+            <input type="text" id="in1" placeholder="데이터 입력..." onkeyup="if(window.event.keyCode==13)check(1,'W6A6',2)" autocomplete="off">
+        </div>
+    </div>
+
+    <div id="stage-2" class="screen">
+        <div class="log-container">
+            <p>> PHASE 2: 숫자형 반복 데이터 처리</p>
+            <p>> 규칙: [글자][개수][글자][개수]...</p>
+            <div class="data-box">777888899</div>
+        </div>
+        <div class="input-area">
+            <span class="prefix">COMMAND_IN >></span>
+            <input type="text" id="in2" placeholder="데이터 입력..." onkeyup="if(window.event.keyCode==13)check(2,'738492',3)" autocomplete="off">
+        </div>
+    </div>
+
+    <div id="stage-3" class="screen">
+        <div class="log-container">
+            <p>> PHASE 3: 상대 위치 참조 압축 (LZ77)</p>
+            <p>> 규칙: (왼쪽으로 이동할 칸수, 복사할 글자수)</p>
+            <div class="data-box">가 나 [가 나]</div>
+        </div>
+        <div class="input-area">
+            <span class="prefix">COMMAND_IN >></span>
+            <input type="text" id="in3" placeholder="(거리,길이)" onkeyup="if(window.event.keyCode==13)check(3,'(2,2)',4)" autocomplete="off">
+        </div>
+    </div>
+
+    <div id="stage-4" class="screen">
+        <div class="log-container">
+            <p>> PHASE 4: 장거리 패턴 탐색</p>
+            <p>> 임무: '사'를 찾으러 왼쪽으로 몇 칸 가야 하는지 주의하세요.</p>
+            <div class="data-box">사 과 배 귤 [사 과]</div>
+        </div>
+        <div class="input-area">
+            <span class="prefix">COMMAND_IN >></span>
+            <input type="text" id="in4" placeholder="(거리,길이)" onkeyup="if(window.event.keyCode==13)check(4,'(4,2)',5)" autocomplete="off">
+        </div>
+    </div>
+
+    <div id="stage-5" class="screen">
+        <div class="log-container">
+            <p>> PHASE 5: 최후의 인피니티 루프</p>
+            <p>> 임무: '도레' 패턴을 이용해 전체 메모리를 덮어쓰십시오.</p>
+            <div class="data-box">도 레 [도 레 도 레 도 레]</div>
+        </div>
+        <div class="input-area">
+            <span class="prefix">COMMAND_IN >></span>
+            <input type="text" id="in5" placeholder="(거리,길이)" onkeyup="if(window.event.keyCode==13)check(5,'(2,6)',6)" autocomplete="off">
+        </div>
+    </div>
+
+    <div id="stage-6" class="screen">
+        <div class="log-container">
+            <p style="font-size: 1.5rem;">> [ ALL STAGES CLEARED ]</p>
+            <p>> 데이터 센터 동기화 완료. 탈출구가 개방되었습니다.</p>
+            <p>> 엔지니어님, 수고하셨습니다. 시스템을 종료합니다.</p>
+        </div>
+        <button class="btn-start" onclick="location.reload()">로그아웃 및 재부팅</button>
+    </div>
+</div>
+
+<script>
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function beep(f, d, t='sine') {
+        const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = f; o.type = t;
+        g.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        o.start(); o.stop(audioCtx.currentTime + d);
+    }
+
+    function next(n) {
+        if(audioCtx.state === 'suspended') audioCtx.resume();
+        beep(500, 0.1);
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const nextStage = document.getElementById('stage-' + n);
+        nextStage.classList.add('active');
+        const input = nextStage.querySelector('input');
+        if(input) input.focus();
+    }
+
+    function check(stageNum, answer, nextNum) {
+        let val = document.getElementById('in' + stageNum).value.replace(/\s+/g, '').toUpperCase();
+        if(val === answer.toUpperCase()) {
+            beep(900, 0.2);
+            next(nextNum);
+        } else {
+            beep(120, 0.4, 'square');
+            alert("!! ERROR !! 데이터 형식이 일치하지 않습니다.");
+        }
+    }
+</script>
+</body>
+</html>
